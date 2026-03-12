@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로또 생성기</title>
+  <meta name="description" content="고정 숫자를 포함하거나 완전 랜덤으로 로또 번호를 생성하는 페이지입니다.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="generator-page">
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-top">
+        <a class="back-link" href="home.html">홈으로 돌아가기</a>
+      </div>
+      <h1>로또 번호 생성기</h1>
+      <p class="lead">원하는 숫자를 포함해서 뽑거나, 비워 두고 완전 랜덤으로 생성할 수 있습니다.</p>
+    </section>
+
+    <section class="controls" aria-label="번호 생성 설정">
+      <div class="control-group">
+        <label for="ticketCount">생성 줄 수</label>
+        <select id="ticketCount">
+          <option value="1">1줄</option>
+          <option value="3" selected>3줄</option>
+          <option value="5">5줄</option>
+          <option value="10">10줄</option>
+        </select>
+      </div>
+
+      <div class="control-group grow">
+        <label for="fixedNumbers">지정 숫자</label>
+        <input
+          id="fixedNumbers"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="예: 23 또는 3, 11, 23"
+          aria-describedby="fixedNumbersHint"
+        >
+      </div>
+
+      <button class="primary" id="generateBtn" type="button">번호 생성</button>
+      <button class="secondary" id="shuffleBtn" type="button">다시 뽑기</button>
+    </section>
+
+    <section class="helper">
+      <p class="hint" id="fixedNumbersHint">1부터 45 사이 숫자를 쉼표 또는 공백으로 구분해 최대 6개까지 지정할 수 있습니다.</p>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <section class="board" id="board" aria-live="polite" aria-label="생성된 로또 번호"></section>
+
+    <footer class="footer">
+      재미용 번호 생성기입니다. 실제 당첨을 보장하지 않습니다.
+    </footer>
+  </main>
+
+  <script src="assets/generator.js" defer></script>
+</body>
+</html>
